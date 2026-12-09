@@ -309,7 +309,7 @@ final class HotKey {
         if name == "off" { Log.write("빠르게 적기 단축키: 쓰지 않기"); return }
         if !installed {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-            InstallEventHandler(GetApplicationEventTarget(), { _, _, _ -> OSStatus in
+            InstallEventHandler(GetApplicationEventTarget(), { (_, _, _) -> OSStatus in
                 DispatchQueue.main.async { HotKey.shared.action?() }
                 return noErr
             }, 1, &spec, nil, nil)

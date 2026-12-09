@@ -1,0 +1,5 @@
+--- A 실행 중
+ 2549     1 S    /Applications/InnerROAD.app/Contents/MacOS/InnerROAD
+ 2558  2549 S    /Users/runner/Library/Application Support/InnerROAD/bin/innerroad-engine
+ 2559  2558 S    /Users/runner/Library/Application Support/InnerROAD/bin/innerroad-engine
+--- D 종료 뒤

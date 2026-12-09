@@ -1,0 +1,31 @@
+PASS  A1 앱을 열면 엔진이 준비됨
+PASS  A2 엔진이 Dock 앱 방식으로 켜짐(shell=native)
+PASS  A3 주소가 47977
+PASS  A4 화면이 앱 창(WKWebView)에서 열림
+PASS  A5 엔진이 InnerROAD 앱의 자식 (앱 2549 → 지킴이 2558 → 엔진 2559)
+PASS  A6 빠르게 적기 단축키 등록
+PASS  R1 예시 기록 넣기
+PASS  R2 책 8권 · 문장 9개
+PASS  R3 data.json 에 저장됨
+PASS  R4 하루 백업
+PASS  S1 첫 화면(서랍장)
+PASS  O1 사진 속 한국어 문장을 읽음 (‘불행은 방 안에’)
+PASS  P1 PDF 저장
+PASS  P2 PDF 가 여러 쪽 (2쪽 · 표지 + 본문)
+PASS  C1 카드 저장
+PASS  C2 카드 크기 1080px
+PASS  Q1 빠르게 적기 창이 열림
+PASS  B1 다시 열기 뒤에도 앱·엔진 그대로
+PASS  M1 창 맨 위를 끌면 창이 움직임 (moved 74 2)
+PASS  F2 앱이 사진을 받아 글자를 읽음
+PASS  F3 앱은 하나만
+PASS  K1 엔진 다시 켜짐
+PASS  K2 앱은 그대로
+PASS  K3 기록은 그대로
+PASS  D1 앱·엔진 모두 꺼짐
+PASS  E1 앱·엔진 모두 꺼짐
+PASS  F1 남은 엔진 없음
+PASS  G1 새로 열린 앱이 엔진을 켬
+PASS  G2 앱이 새로 열림 (4932 → 4962)
+PASS  G3 앱 하나만 떠 있음
+PASS  Z1 앱이 갑자기 꺼진 기록 없음 (오류 보고서 0개)

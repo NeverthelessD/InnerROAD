@@ -21,8 +21,10 @@
 - [x] 4. 리눅스 Playwright 흐름 시험 (저장 · 저절로 저장 · 되돌리기 · 정리 · 사진 줄 고르기 · 카드/PDF/마크다운 부탁 · 단축키 · 빠르게 적기 · 인쇄)
 - [x] 5. 맥 앱 껍데기(Swift): Vision 글자 읽기 · Carbon 단축키 + 빠르게 적기 창 · PDF/인쇄 · 카드 스냅숏 · 저장 창 · 신호등 52pt · 빈 곳 창 옮기기
 - [x] 6. 사용 가이드 이미지 (docs/InnerROAD_사용가이드.png ← docs/guide.html, scripts/guide.py)
-- [ ] 7. 맥 빌드 서버 build=ok · smoke=ok, 스크린샷이 시안과 같은지 확인
-- [ ] 8. v1.0.0 release.sh → releases/ · download/ · 커밋 · 푸시, '앱 받기' 링크 200 확인
+- [x] 7. 맥 빌드 서버 build=ok · smoke=ok (31가지, macOS 15 · Apple Silicon): 한국어 글자 읽기 5줄 정확 · PDF A4 2쪽 · 카드 1080px · 빠르게 적기 창 · 창 옮기기(M1) · 앱 갑자기 꺼짐 0, 스크린샷이 시안과 같음
+      디자인 점검(실제 화면): 철학 9 · 위계 8 · 완성도 8 · 기능 8 · 독창성 9
+- [x] 8. v1.0.0 release.sh → releases/ · download/ · 커밋 · 푸시, '앱 받기' 링크 200 확인
+- [ ] 9. 사용자 맥에서 써 보기: 빠르게 적기 단축키(다른 앱이 ⌥⌘I 를 쓰면 설정에서 바꾸기) · 사진 끌어 놓기 · PDF 저장 창
 
 ### 다음에 할 수 있는 일
 - [ ] 아이폰 버전 (road-mac-app 의 아이폰 규칙: iCloud Drive 의 data.json 을 같이 쓰기)
@@ -79,4 +81,7 @@ python3 scripts/smoke-seed.py 47977 tok
 빠르게 적기 창 `…/?t=tok#quick`, 인쇄 화면 `…/?t=tok#print=<책 id>&o={"cover":true,…}`.
 
 ## 작업 기록
-- 2026-12-09 v1.0.0 만들기 시작 — 시안 확정 후 엔진 · 화면 · 껍데기 · 가이드.
+- 2026-12-09 v1.0.0 — 시안 확정 후 엔진 · 화면 · 껍데기 · 가이드 → 빌드 서버 2번째에 모두 통과 → 내보냄.
+  · 첫 빌드에서 PDF 저장 직후 앱이 꺼졌어요 → 인쇄가 끝난 뒤 숨은 창을 바로 닫지 말고 2초 뒤에 치우기 (printDone). smoke Z1 이 오류 보고서(DiagnosticReports)를 모아 확인해요.
+  · WebKit 인쇄는 NSPrintInfo 여백(51pt)을 따라요. 표지는 228mm 로 (더 길면 빈 쪽이 생김).
+  · 빌드 서버 화면은 1024×768 이라 창 가운데가 메뉴 단추 위 → drag-test.swift 에 잡을 자리(150pt, 'InnerROAD' 글자 자리)를 넘겨요.

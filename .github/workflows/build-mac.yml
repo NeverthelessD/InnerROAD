@@ -14,6 +14,8 @@ on:
       - 'scripts/smoke-mac.sh'
       - 'scripts/ci-mac.sh'
       - 'scripts/drag-test.swift'
+      - 'scripts/text-image.swift'
+      - 'scripts/smoke-seed.py'
       - '.github/workflows/build-mac.yml'
 permissions:
   contents: write

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>InnerROAD 사용 가이드</title>
+<link rel="stylesheet" href="../engine/web/css/app.css">
+<style>
+body { background: var(--desk); margin: 0; }
+.g { width: 1200px; box-sizing: border-box; padding: 48px 56px 32px; display: flex; flex-direction: column; gap: 28px; }
+.hd { display: flex; align-items: center; gap: 20px; }
+.hd h1 { font: 700 34px/1.25 var(--serif); letter-spacing: -0.02em; }
+.cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
+.box { background: var(--surf); border-radius: 14px; padding: 24px 28px; }
+.box h2 { font: 700 19px var(--serif); margin-bottom: 12px; }
+ol, ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+li b { font-weight: 600; }
+.shot { width: 100%; border-radius: 10px; box-shadow: 0 8px 24px var(--shadow); display: block; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; align-items: center; }
+.warn { background: var(--quo-soft); }
+.warn h2 { color: var(--quo); }
+.foot2 { display: flex; justify-content: space-between; color: var(--ink-2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="g">
+  <div class="hd"><img src="../app/AppIcon.png" width="88" height="88" alt="">
+    <div><h1>InnerROAD 사용 가이드</h1><p class="muted" style="font-size:16px">사색의 방 — 읽은 책은 서랍에 넣어 두고, 언제든 꺼내 다시 생각해요.</p></div></div>
+
+  <div class="cols">
+    <div class="box">
+      <h2>처음 설치하기</h2>
+      <ol>
+        <li>받은 <b>InnerROAD.zip</b>을 두 번 눌러 풀어요. 안에 앱과 이 가이드가 들어 있어요.</li>
+        <li><b>InnerROAD.app</b>을 <b>응용 프로그램</b> 폴더로 옮겨요. (새 버전을 알아서 받으려면 꼭 옮겨 주세요)</li>
+        <li>처음 열 때 ‘열 수 없음’ 창이 뜨면 <b>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</b>를 눌러요.</li>
+        <li>첫 화면에서 지금 읽는 책 한 권으로 <b>첫 서랍</b>을 만들면 시작이에요.</li>
+      </ol>
+    </div>
+    <img class="shot" src="shot-home.png" alt="서랍장 첫 화면">
+  </div>
+
+  <div class="cols" style="grid-template-columns: 1fr 1fr 1fr">
+    <div class="box">
+      <h2>서랍에 넣기</h2>
+      <ul>
+        <li><b>적어 넣기</b>: 밑줄 그은 문장과 내 묵상을 나란히 적어요. 쓰는 동안 저절로 저장돼요.</li>
+        <li><b>책 내용 정리</b>: 장마다 정리하고, 책을 한 줄로 남겨요.</li>
+        <li><b>사진에서 가져오기</b>: 책 쪽을 찍은 사진을 창에 끌어다 놓고, 밑줄 그은 줄을 눌러 골라요.</li>
+        <li><b>빠르게 적기 ⌥⌘I</b>: 다른 앱을 쓰다가도 작은 창으로 바로 적어요. (InnerROAD가 켜져 있을 때)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>꺼내 보기</h2>
+      <ul>
+        <li><b>서랍장</b>: 서랍을 한 번 누르면 미리 보고, 한 번 더 누르면 활짝 열어요.</li>
+        <li><b>펼친 책</b>: 문장과 묵상을 책장처럼 ← → 로 넘겨 봐요.</li>
+        <li><b>주제별 · 성경 구절</b>: ‘고독’ 같은 주제나 ‘롬 8:28’처럼 적은 구절끼리 모아 봐요.</li>
+        <li><b>오늘 꺼내 볼 문장</b>: 한 달 전 오늘 넣어 둔 문장을 첫 화면에 보여 줘요.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>나누고 남기기</h2>
+      <ul>
+        <li><b>문장 카드</b>: 고른 문장을 예쁜 그림으로 저장하거나 복사해요.</li>
+        <li><b>내보내기</b>: 책 한 권의 독서 노트를 PDF나 마크다운으로 저장 · 인쇄해요.</li>
+        <li><b>읽기 기록</b>: 올해 읽은 책과 읽는 중인 책의 쪽수를 한눈에 봐요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns: 1fr 1.2fr">
+    <div class="box">
+      <h2>단축키</h2>
+      <div class="keys"><kbd>⌘N</kbd><span>적어 넣기</span><kbd>⌘↩</kbd><span>서랍에 넣기</span><kbd>⌘F</kbd><span>책 · 문장 · 묵상에서 찾기</span>
+        <kbd>⌫</kbd><span>뒤로 가기 (⌘[ 도 같아요)</span><kbd>← →</kbd><span>펼친 책에서 앞뒤 문장</span><kbd>⌥⌘I</kbd><span>빠르게 적기 창 (설정에서 바꿀 수 있어요)</span></div>
+    </div>
+    <div class="box warn">
+      <h2>알아 두세요</h2>
+      <ul>
+        <li>모든 기록은 <b>이 맥 안에만</b> 보관돼요. 날마다 자동으로 한 벌 백업해 두고, <b>설정 → 파일로 백업하기</b>로 따로 보관할 수도 있어요.</li>
+        <li>사진 글자 읽기는 맥 안에서만 해요. 손글씨나 흐린 사진은 틀리게 읽을 수 있으니 넣기 전에 확인해 주세요.</li>
+        <li>성경 본문은 앱에 넣지 않았어요. 구절을 누르면 홀리바이블(biblenote.kr)에서 그 장을 열어요.</li>
+        <li>새 버전이 나오면 앱이 알아서 받아요. 창을 닫아도 앱은 Dock 에 남고, 끝낼 때는 ⌘Q.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot2"><span>InnerROAD · 사색의 방</span><span>made by. Nevertheless_D</span></div>
+</div>
+</body>
+</html>

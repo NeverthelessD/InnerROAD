@@ -18,9 +18,9 @@ chmod 755 "$APP/Contents/Resources/innerroad-engine"
 
 echo "▶ 앱 껍데기 빌드 (Swift)"
 xcrun swiftc --version
-xcrun swiftc -O -target arm64-apple-macos12.0 \
+xcrun swiftc -O -target arm64-apple-macos13.0 \
   -o "$APP/Contents/MacOS/InnerROAD" "$ROOT/app/shell/main.swift" \
-  -framework AppKit -framework WebKit -framework UniformTypeIdentifiers
+  -framework AppKit -framework WebKit -framework UniformTypeIdentifiers -framework Vision -framework Carbon -framework ImageIO
 chmod 755 "$APP/Contents/MacOS/InnerROAD"
 
 echo "▶ 아이콘 (AppIcon.png → AppIcon.icns)"

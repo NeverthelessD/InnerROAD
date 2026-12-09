@@ -891,7 +891,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     func waitPrintReady(_ tries: Int = 0) {
         guard let w = printWeb else { return }
         w.evaluateJavaScript("window.__printReady === true") { v, _ in
-            if (v as? Bool) == true || tries > 60 { self.runPrint() } else {
+            if (v as? Bool) == true || tries > 60 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.runPrint() }
+            } else {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { self.waitPrintReady(tries + 1) }
             }
         }
@@ -922,9 +924,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     @objc func printDone(_ op: NSPrintOperation, success: Bool, contextInfo: UnsafeMutableRawPointer?) {
         let reply = printReply, path = printPath
         printReply = nil
-        printWin?.close()
+        // 인쇄가 끝난 직후에는 맥이 아직 숨은 화면을 쓰고 있을 수 있어서, 잠시 뒤에 치워요
+        let win = printWin, w = printWeb
         printWin = nil
         printWeb = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            w?.navigationDelegate = nil
+            w?.stopLoading()
+            win?.contentView = nil
+            _ = win
+        }
         let ok = success && (path.isEmpty || FileManager.default.fileExists(atPath: path))
         Log.write(path.isEmpty ? "인쇄 \(success ? "완료" : "취소")" : (ok ? "PDF 저장: \((path as NSString).lastPathComponent)" : "⚠️ PDF를 만들지 못했어요"))
         if path.isEmpty { reply?(["printed": success], nil) } else if ok { reply?(["path": path], nil) } else { reply?(nil, "PDF를 만들지 못했어요") }

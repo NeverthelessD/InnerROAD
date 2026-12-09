@@ -436,7 +436,7 @@ IR.screens.export = function (p) {
       <section class="pages"><div class="row" style="justify-content:center;gap:24px;align-items:flex-start">
         ${X.cover ? `<div class="page" style="justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.35), inset 4px 0 0 #D9A441"><span style="font-size:10px;letter-spacing:.1em;color:#6A5F55">독서 노트</span>
           <div><p class="serif" style="font-size:32px;font-weight:700;line-height:1.3">${E(b.title)}</p><p style="font-size:12px;margin-top:4px">${E(b.author || '')}</p>
-          <p style="font-size:11px;color:#6A5F55;margin-top:12px">${E([[b.started, b.finished].filter(Boolean).join(' ~ '), '문장 ' + qs.length, '묵상 ' + ms.length].filter(Boolean).join(' · '))}</p></div>
+          <p style="font-size:11px;color:#6A5F55;margin-top:12px">${E([IR.dots(b.started, b.finished), '문장 ' + qs.length, '묵상 ' + ms.length].filter(Boolean).join(' · '))}</p></div>
           <span class="serif" style="font-size:10px;color:#6A5F55">InnerROAD · 사색의 방</span></div>` : ''}
         <div class="page">${content.join('') || '<p style="color:#6A5F55">담을 내용을 골라 주세요</p>'}</div></div>
         <span class="small" style="color:var(--on-drawer)">미리 보기 · 저장할 때 쪽을 알맞게 나눠요</span></section>

@@ -3,6 +3,8 @@
 import Cocoa
 
 let appName = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "InnerROAD"
+// 잡을 자리: 창 왼쪽에서 몇 pt (없으면 가운데). 위쪽 막대에 단추가 있는 앱은 빈 곳을 알려 줘요
+let grabX: Double? = CommandLine.arguments.count > 2 ? Double(CommandLine.arguments[2]) : nil
 
 func bounds() -> CGRect? {
     let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
@@ -18,7 +20,7 @@ func post(_ type: CGEventType, _ p: CGPoint) {
 }
 
 guard let b0 = bounds() else { print("no-window"); exit(2) }
-let start = CGPoint(x: b0.midX, y: b0.minY + 18)
+let start = CGPoint(x: grabX.map { b0.minX + $0 } ?? b0.midX, y: b0.minY + 26)
 post(.mouseMoved, start)
 post(.leftMouseDown, start)
 for i in 1...12 {

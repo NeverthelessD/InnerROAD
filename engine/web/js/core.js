@@ -99,6 +99,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 IR.day = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
 IR.dayW = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`; };
 IR.ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+IR.dots = (a, b) => [a, b].filter(Boolean).map((s) => s.split('-').map(Number).join('. ')).join(' ~ ');
 IR.ymdText = (s) => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
 
 // ---------------------------------------------------------------- 오늘 꺼내 볼 문장

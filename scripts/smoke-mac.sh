@@ -115,7 +115,7 @@ check "B1 다시 열기 뒤에도 앱·엔진 그대로" test "$(app_pid)" = "$A
 echo "▶ M. 창이 앞에 있을 때 맨 위 빈 곳을 잡고 끌어서 옮기기"
 osascript -e 'tell application "InnerROAD" to activate' >/dev/null 2>&1; sleep 2
 screencapture -x "$OUT/shot-drag-before.png"
-MOVE=$(swift "$ROOT/scripts/drag-test.swift" InnerROAD 2>&1 | tail -1)
+MOVE=$(swift "$ROOT/scripts/drag-test.swift" InnerROAD 150 2>&1 | tail -1)   # 150pt: 'InnerROAD' 글자 자리 (단추 없는 빈 곳)
 screencapture -x "$OUT/shot-drag-after.png"
 echo "$MOVE" > "$OUT/drag-test.txt"
 case "$MOVE" in
@@ -166,6 +166,9 @@ for f in launcher.log requests.log engine.log engine.prev.log engine.out engine.
   [ -f "$SUP/$f" ] && cp "$SUP/$f" "$OUT/$f"
 done
 sw_vers > "$OUT/macos.txt"
+mkdir -p "$OUT/crash"; cp ~/Library/Logs/DiagnosticReports/InnerROAD* ~/Library/Logs/DiagnosticReports/innerroad* "$OUT/crash/" 2>/dev/null
+N=$(ls "$OUT/crash" 2>/dev/null | wc -l | tr -d " ")
+check "Z1 앱이 갑자기 꺼진 기록 없음 (오류 보고서 ${N}개)" test "$N" = "0"
 echo
 echo "== 결과 =="; cat "$RES"
 ! grep -q '^FAIL' "$RES"

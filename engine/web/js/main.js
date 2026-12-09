@@ -450,7 +450,7 @@ function renderPrint() {
   const s = IR.noteSections(b, X), E2 = IR.esc, out = [];
   if (X.cover) out.push(`<section class="pr-cover"><span style="font-size:9pt;letter-spacing:.15em;color:#6A5F55">독서 노트</span>
     <div><h1>${E2(b.title)}</h1><p style="font-size:13pt;margin-top:3mm">${E2(b.author || '')}</p>
-    <p style="color:#6A5F55;margin-top:6mm">${E2([[b.started, b.finished].filter(Boolean).join(' ~ '), '문장 ' + IR.X.quotesOf[b.id].length, '묵상 ' + IR.X.medsOf[b.id].length].filter(Boolean).join(' · '))}</p></div>
+    <p style="color:#6A5F55;margin-top:6mm">${E2([IR.dots(b.started, b.finished), '문장 ' + IR.X.quotesOf[b.id].length, '묵상 ' + IR.X.medsOf[b.id].length].filter(Boolean).join(' · '))}</p></div>
     <span class="serif" style="font-size:9pt;color:#6A5F55">InnerROAD · 사색의 방</span></section>`);
   else out.push(`<h1 class="serif" style="font-size:22pt">${E2(b.title)}</h1><p class="pw">${E2(b.author || '')}</p>`);
   if (s.info.length) out.push('<h2>책 정보</h2>' + s.info.map(([k, v]) => `<p><span class="pw">${k}</span>&nbsp;&nbsp;${E2(v)}</p>`).join(''));
